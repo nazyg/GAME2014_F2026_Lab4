@@ -26,6 +26,7 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private bool isGrounded;
     private Vector3 respawnPoint;
+    private float controlLockTimer; // after getting hit we cant move for a moment
 
     void Start()
     {
@@ -41,6 +42,14 @@ public class PlayerController : MonoBehaviour
     {
         // small circle under the feet to see if we are on the ground (tiles or the box)
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+
+        // got knocked back, wait before the controls work again
+        if (controlLockTimer > 0f)
+        {
+            controlLockTimer -= Time.deltaTime;
+            UpdateAnimation(0f);
+            return;
+        }
 
         // left / right from the joystick
         float x = joystick.Horizontal;
@@ -96,6 +105,13 @@ public class PlayerController : MonoBehaviour
     public void SetCheckpoint(Vector3 point)
     {
         respawnPoint = point;
+    }
+
+    // player health calls this when an enemy hits us
+    public void Knockback(Vector2 force)
+    {
+        rb.linearVelocity = force;
+        controlLockTimer = 0.3f;
     }
 
     // dead plane calls this
