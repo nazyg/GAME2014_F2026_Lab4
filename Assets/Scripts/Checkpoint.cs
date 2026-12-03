@@ -16,6 +16,7 @@ public class Checkpoint : MonoBehaviour
         {
             player.SetCheckpoint(transform.position);
             isActive = true;
+            SoundManager.Instance.Play(SoundManager.Sound.Checkpoint);
 
             // turn the sign green so you know it saved
             GetComponent<SpriteRenderer>().color = activeColor;

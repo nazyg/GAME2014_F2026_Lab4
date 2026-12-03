@@ -74,6 +74,7 @@ public class PlayerController : MonoBehaviour
         if (jumpPressed && isGrounded)
         {
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            SoundManager.Instance.Play(SoundManager.Sound.Jump);
         }
 
         UpdateAnimation(x);
@@ -117,6 +118,7 @@ public class PlayerController : MonoBehaviour
     // dead plane calls this
     public void Respawn()
     {
+        transform.SetParent(null); // in case we were standing on a moving platform
         transform.position = respawnPoint;
         rb.linearVelocity = Vector2.zero;
     }
