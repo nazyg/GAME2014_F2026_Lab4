@@ -8,11 +8,13 @@ public abstract class Enemy : MonoBehaviour
 
     protected Rigidbody2D rb;
     protected SpriteRenderer spriteRenderer;
+    protected PlayerDetection detection;   // optional, only enemies that need to see the player have it
 
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        detection = GetComponent<PlayerDetection>();
     }
 
     protected virtual void FixedUpdate()
@@ -27,6 +29,16 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void OnTriggerStay2D(Collider2D other)
     {
         PlayerHealth player = other.GetComponent<PlayerHealth>();
+        if (player != null)
+        {
+            player.TakeDamage(damage, transform.position);
+        }
+    }
+
+    // same thing for enemies with a solid collider (like the frog)
+    protected virtual void OnCollisionStay2D(Collision2D collision)
+    {
+        PlayerHealth player = collision.gameObject.GetComponent<PlayerHealth>();
         if (player != null)
         {
             player.TakeDamage(damage, transform.position);
