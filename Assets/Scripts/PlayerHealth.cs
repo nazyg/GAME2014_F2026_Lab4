@@ -7,6 +7,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int maxHealth = 3;
     [SerializeField] private float invincibleTime = 1f;
     [SerializeField] private Vector2 knockback = new Vector2(6f, 8f);
+    [SerializeField] private HealthBar healthBar;
 
     private int health;
     private float invincibleTimer;
@@ -18,6 +19,7 @@ public class PlayerHealth : MonoBehaviour
         health = maxHealth;
         controller = GetComponent<PlayerController>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        healthBar.SetHealth(health, maxHealth);
     }
 
     void Update()
@@ -42,6 +44,7 @@ public class PlayerHealth : MonoBehaviour
         health -= amount;
         invincibleTimer = invincibleTime;
         Debug.Log("Player hit! health = " + health);
+        SoundManager.Instance.Play(SoundManager.Sound.Hurt);
 
         // perlin camera shake
         if (CameraShake.Instance != null) CameraShake.Instance.Shake();
@@ -56,5 +59,7 @@ public class PlayerHealth : MonoBehaviour
             controller.Respawn();
             health = maxHealth;
         }
+
+        healthBar.SetHealth(health, maxHealth);
     }
 }
